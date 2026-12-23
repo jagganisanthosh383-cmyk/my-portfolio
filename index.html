@@ -3,477 +3,1279 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Santhosh Jaggani - Aspiring AI/ML Engineer, Python Developer and Software Developer.">
-    <meta name="author" content="Santhosh Jaggani">
-    <title>Santhosh Jaggani | Developer Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Santhosh Jaggani - Aspiring AI/ML Engineer and Python Developer">
+
+<title>Santhosh Jaggani | Developer Portfolio</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+:root {
+    --bg: #080b14;
+    --card: #101626;
+    --blue: #4388ff;
+    --purple: #a855f7;
+    --text: #f5f7ff;
+    --muted: #a0a9bd;
+    --border: rgba(255,255,255,0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 90px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 45px;
+}
+
+.gradient {
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--purple)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* ================= NAVIGATION ================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,20,0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 10% 30%,
+            rgba(67,136,255,0.18),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 90% 70%,
+            rgba(168,85,247,0.14),
+            transparent 40%
+        );
+}
+
+.hero-content {
+    animation: fadeUp 1s ease both;
+}
+
+.hello {
+    color: var(--blue);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--muted);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 680px;
+    margin: 25px 0;
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--purple)
+    );
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(67,136,255,0.35);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 30px;
+    color: var(--muted);
+}
+
+.socials a:hover {
+    color: var(--blue);
+}
+
+/* ================= ABOUT ================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.profile {
+    height: 360px;
+    border-radius: 25px;
+    background: linear-gradient(
+        135deg,
+        #142c50,
+        #251442
+    );
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-text h2 {
+    font-size: 30px;
+}
+
+.about-text h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.info-card p {
+    margin: 5px 0;
+}
+
+/* ================= EDUCATION ================= */
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    padding-left: 30px;
+    border-left: 2px solid var(--blue);
+}
+
+.timeline-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 30px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 15px var(--blue);
+}
+
+.timeline-card h3 {
+    color: var(--blue);
+}
+
+.timeline-card p {
+    color: var(--muted);
+}
+
+/* ================= SKILLS ================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 25px rgba(67,136,255,0.12);
+}
+
+.skill-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ================= PROJECTS ================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.project-image {
+    height: 170px;
+    background: linear-gradient(
+        135deg,
+        #142d52,
+        #34205b
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.project-content {
+    padding: 24px;
+}
+
+.project-content h3 {
+    font-size: 23px;
+}
+
+.project-content p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.tags span {
+    background: #202e48;
+    color: #8bb7ff;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.status {
+    color: #fbbf24;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.project-link {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.project-link:hover {
+    color: var(--purple);
+}
+
+/* ================= JOURNEY ================= */
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.journey-card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.journey-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-5px);
+}
+
+.journey-card p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ================= RESUME ================= */
+
+.resume-box {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #122746,
+        #24153f
+    );
+    border: 1px solid var(--border);
+    padding: 50px 20px;
+    border-radius: 22px;
+}
+
+.resume-box h2 {
+    font-size: 35px;
+}
+
+.resume-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+}
+
+.contact-info,
+.contact-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 18px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-info a {
+    color: var(--blue);
+}
+
+form {
+    display: grid;
+    gap: 15px;
+}
+
+label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 1px solid var(--blue);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+footer h3 {
+    color: var(--text);
+}
+
+footer a {
+    color: var(--blue);
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        scroll-margin-top: 130px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .project-grid,
+    .journey-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 18px 10px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .profile {
+        height: 280px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    section {
+        scroll-margin-top: 155px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER AND NAVIGATION -->
+<!-- ================= HEADER ================= -->
 
-    <header id="home">
-        <h1>Santhosh<span>.</span></h1>
-        <p>Aspiring AI/ML Engineer | Python Developer</p>
+<header>
+<nav class="container">
 
-        <nav aria-label="Main Navigation">
-            <a href="#home">Home</a> |
-            <a href="#about">About</a> |
-            <a href="#education">Education</a> |
-            <a href="#skills">Skills</a> |
-            <a href="#projects">Projects</a> |
-            <a href="#journey">Journey</a> |
-            <a href="#resume">Resume</a> |
-            <a href="#contact">Contact</a>
-        </nav>
+    <a href="#home" class="logo">
+        Santhosh<span>.</span>
+    </a>
 
-        <hr>
-    </header>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 
-    <main>
+</nav>
+</header>
 
-        <!-- HERO SECTION -->
+<main>
 
-        <section aria-labelledby="hero-title">
+<!-- ================= HOME ================= -->
 
-            <p>WELCOME TO MY PORTFOLIO</p>
+<section class="hero" id="home">
 
-            <h1 id="hero-title">
-                Hi, I'm <strong>Santhosh Jaggani</strong>
-            </h1>
+<div class="container hero-content">
 
-            <h2>Aspiring AI/ML Engineer & Python Developer</h2>
+    <p class="hello">WELCOME TO MY PORTFOLIO</p>
 
-            <p>
-                I'm a Computer Science Engineering student specializing
-                in Artificial Intelligence and Machine Learning.
-                I enjoy programming, solving problems, exploring
-                AI technologies and building practical projects.
-            </p>
+    <h1>
+        Hi, I'm <span class="gradient">Santhosh Jaggani</span>
+    </h1>
 
-            <p>
-                My ambition is to become a skilled AI/ML Engineer
-                and Software Developer.
-            </p>
+    <h2>Aspiring AI/ML Engineer</h2>
 
-            <p>
-                <a href="#projects">Explore My Projects →</a>
-                |
-                <a href="#contact">Get In Touch →</a>
-                |
-                <a href="#resume">View Resume ↓</a>
-            </p>
+    <h2>Python Developer | Student Developer</h2>
 
-            <h3>Connect With Me</h3>
+    <p>
+        I'm a Computer Science Engineering student specializing
+        in Artificial Intelligence and Machine Learning.
+        I enjoy programming, solving problems, exploring AI
+        technologies and building practical software projects.
+    </p>
 
-            <p>
-                <a href="https://github.com/jagganisanthosh383-cmyk"
-                   target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                </a>
-                |
-                <a href="https://www.linkedin.com/in/santhosh-jaggani-481a58383/"
-                   target="_blank" rel="noopener noreferrer">
-                    LinkedIn ↗
-                </a>
-                |
-                <a href="mailto:jagganisanthosh383@gmail.com">
-                    Email ↗
-                </a>
-            </p>
+    <div class="buttons">
 
-        </section>
+        <a href="#projects" class="btn">
+            Explore My Projects →
+        </a>
 
-        <hr>
+        <a href="#resume" class="btn btn-outline">
+            Download Resume ↓
+        </a>
 
-        <!-- ABOUT SECTION -->
+    </div>
 
-        <section id="about">
+    <div class="socials">
 
-            <h2>About Me</h2>
-            <p>A little introduction about myself.</p>
+        <a href="https://github.com/jagganisanthosh383-cmyk"
+           target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+        </a>
 
-            <figure>
-                <img src="profile.jpg"
-                     alt="Santhosh Jaggani - Profile Photo"
-                     width="200">
-                <figcaption>Santhosh Jaggani</figcaption>
-            </figure>
+        <a href="https://www.linkedin.com/in/santhosh-jaggani-481a58383"
+           target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+        </a>
+
+        <a href="#contact">Contact Me ↗</a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+<div class="container">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <p class="section-subtitle">
+        Get to know me
+    </p>
+
+    <div class="about-grid">
+
+        <div class="profile">
+
+            <!-- Add your photo as profile.jpg -->
+
+            <img src="profile.jpg"
+                 alt="Santhosh Jaggani">
+
+        </div>
+
+        <div class="about-text">
+
+            <h2>I'm Santhosh Jaggani</h2>
 
             <h3>Student Developer & AI/ML Enthusiast</h3>
 
             <p>
-                I'm Santhosh Jaggani, currently pursuing a Bachelor
-                of Technology in Computer Science and Engineering
-                with a specialization in Artificial Intelligence
-                and Machine Learning.
+                I'm currently pursuing B.Tech in Computer
+                Science and Engineering with a specialization
+                in Artificial Intelligence and Machine Learning.
             </p>
 
             <p>
                 My programming journey focuses on Python,
-                Data Structures and Algorithms, problem-solving
-                and understanding AI and Machine Learning concepts.
+                Data Structures and Algorithms, problem-solving,
+                software development and AI/ML fundamentals.
             </p>
 
             <p>
-                I enjoy learning new technologies, experimenting
-                with ideas and developing practical applications
-                that solve real-world problems.
+                I enjoy learning new technologies and building
+                practical projects that solve real-world problems.
             </p>
 
-            <p>
-                I believe in continuous learning, consistency
-                and improving my technical abilities every day.
-            </p>
+            <div class="info-card">
 
-            <h3>Personal Information</h3>
+                <p><strong>Name:</strong> Santhosh Jaggani</p>
 
-            <ul>
-                <li><strong>Name:</strong> Santhosh Jaggani</li>
-                <li><strong>Education:</strong> B.Tech CSE (AIML)</li>
-                <li><strong>Current Year:</strong> 2nd Year</li>
-                <li><strong>Location:</strong> Telangana, India</li>
-                <li><strong>Expected Graduation:</strong> 2028</li>
-                <li><strong>Career Goal:</strong> AI/ML Engineer</li>
-            </ul>
+                <p><strong>Degree:</strong> B.Tech CSE (AIML)</p>
 
-        </section>
+                <p><strong>Year:</strong> 2nd Year</p>
 
-        <hr>
+                <p><strong>Location:</strong> Telangana, India</p>
 
-        <!-- EDUCATION SECTION -->
+                <p><strong>Goal:</strong> AI/ML Engineer</p>
 
-        <section id="education">
+            </div>
 
-            <h2>My Education</h2>
-            <p>My academic journey.</p>
+        </div>
 
-            <article>
-                <h3>Bachelor of Technology (B.Tech)</h3>
-                <p><strong>St. Mary's Engineering College</strong></p>
-                <p>Computer Science and Engineering - AIML</p>
-                <p>Currently Pursuing 2nd Year</p>
-                <p>Expected Graduation: 2028</p>
-            </article>
+    </div>
 
-            <article>
-                <h3>Intermediate Education</h3>
-                <p>TGMS Rukmapur</p>
-            </article>
+</div>
+</section>
 
-            <article>
-                <h3>Secondary School Education</h3>
-                <p>ZPHS Nagunoor</p>
-            </article>
+<!-- ================= EDUCATION ================= -->
 
-        </section>
+<section id="education">
 
-        <hr>
+<div class="container">
 
-        <!-- SKILLS SECTION -->
+    <h2 class="section-title">My <span>Education</span></h2>
 
-        <section id="skills">
+    <p class="section-subtitle">My academic journey</p>
 
-            <h2>Technical Skills</h2>
-            <p>Technologies and concepts I'm learning.</p>
+    <div class="timeline">
 
-            <h3>Programming Languages</h3>
+        <article class="timeline-card">
 
-            <ul>
-                <li>Python</li>
-                <li>HTML5</li>
-                <li>Java - Learning</li>
-            </ul>
+            <h3>B.Tech – CSE (AIML)</h3>
 
-            <h3>Core Technical Skills</h3>
+            <p>St. Mary's Engineering College</p>
 
-            <ul>
-                <li>Data Structures and Algorithms</li>
-                <li>Object-Oriented Programming</li>
-                <li>Problem Solving</li>
-                <li>Artificial Intelligence Fundamentals</li>
-                <li>Machine Learning Fundamentals</li>
-            </ul>
+            <p>Currently Pursuing 2nd Year</p>
 
-            <h3>Tools and Technologies</h3>
+            <p>Expected Graduation: 2029</p>
 
-            <ul>
-                <li>Visual Studio Code</li>
-                <li>Git and GitHub</li>
-                <li>MySQL</li>
-                <li>FastAPI</li>
-                <li>React</li>
-                <li>Jupyter Notebook</li>
-            </ul>
+        </article>
 
-        </section>
+        <article class="timeline-card">
 
-        <hr>
+            <h3>Intermediate</h3>
 
-        <!-- PROJECTS SECTION -->
+            <p>Telangana Government Model School Rukmapur</p>
 
-        <section id="projects">
+        </article>
 
-            <h2>My Projects</h2>
-            <p>Things I'm learning and building.</p>
+        <article class="timeline-card">
 
-            <article>
+            <h3>SSC</h3>
 
-                <h3>01. CampusConnect AI</h3>
+            <p>ZPHS Nagunoor</p>
+
+        </article>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills">
+
+<div class="container">
+
+    <h2 class="section-title">
+        Technical <span>Skills</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Technologies and concepts I'm learning
+    </p>
+
+    <div class="skills-grid">
+
+        <article class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Programming Language</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">🧩</div>
+            <h3>DSA</h3>
+            <p>Currently Learning</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Learning Fundamentals</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">📊</div>
+            <h3>Machine Learning</h3>
+            <p>Learning Fundamentals</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">💡</div>
+            <h3>Problem Solving</h3>
+            <p>Practicing and Improving</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">🐙</div>
+            <h3>GitHub</h3>
+            <p>Repository Management</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>VS Code</h3>
+            <p>Development Environment</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Web Development</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Learning</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Learning</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">📂</div>
+            <h3>Git</h3>
+            <p>Version Control</p>
+        </article>
+
+        <article class="skill-card">
+            <div class="skill-icon">⚙️</div>
+            <h3>Software Development</h3>
+            <p>Practical Projects</p>
+        </article>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects">
+
+<div class="container">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p class="section-subtitle">
+        Projects I'm learning and building
+    </p>
+
+    <div class="project-grid">
+
+        <!-- PROJECT 1 -->
+
+        <article class="project-card">
+
+            <div class="project-image">🎓</div>
+
+            <div class="project-content">
+
+                <h3>CampusConnect AI</h3>
 
                 <p>
-                    An AI-powered college management platform
-                    designed to simplify academic activities,
-                    attendance management, student performance
-                    tracking and faculty administration.
+                    A college management platform connecting
+                    students, faculty and administrators with
+                    attendance, marks and academic analytics.
                 </p>
 
-                <h4>Technologies Used</h4>
+                <div class="tags">
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>Python</span>
+                    <span>FastAPI</span>
+                    <span>MySQL</span>
+                </div>
 
-                <ul>
-                    <li>React</li>
-                    <li>TypeScript</li>
-                    <li>Python</li>
-                    <li>FastAPI</li>
-                    <li>MySQL</li>
-                </ul>
+                <p class="status">● In Progress</p>
 
-                <p><strong>Status:</strong> In Progress</p>
-
-                <a href="https://github.com/jagganisanthosh383-cmyk/Campus-connect-AI"
+                <a class="project-link"
+                   href="https://github.com/jagganisanthosh383-cmyk/Campus-connect-AI"
                    target="_blank" rel="noopener noreferrer">
-                    View GitHub Repository ↗
+                    View Repository ↗
                 </a>
 
-            </article>
+            </div>
 
-            <hr>
+        </article>
 
-            <article>
+        <!-- PROJECT 2 -->
 
-                <h3>02. Python DSA Practice</h3>
+        <article class="project-card">
+
+            <div class="project-image">🐍</div>
+
+            <div class="project-content">
+
+                <h3>Python DSA</h3>
 
                 <p>
-                    A personal Python programming repository
-                    focused on Data Structures and Algorithms,
-                    coding exercises, logical thinking and
-                    problem-solving techniques.
+                    A personal coding repository for practicing
+                    Python programming, Data Structures,
+                    Algorithms and problem-solving exercises.
                 </p>
 
-                <h4>Technologies Used</h4>
+                <div class="tags">
+                    <span>Python</span>
+                    <span>DSA</span>
+                    <span>Algorithms</span>
+                </div>
 
-                <ul>
-                    <li>Python</li>
-                    <li>Data Structures</li>
-                    <li>Algorithms</li>
-                </ul>
+                <p class="status">● Learning & Practicing</p>
 
-                <p><strong>Status:</strong> Learning and Practicing</p>
-
-                <a href="https://github.com/jagganisanthosh383-cmyk/Python-DSA"
+                <a class="project-link"
+                   href="https://github.com/jagganisanthosh383-cmyk/Python-DSA"
                    target="_blank" rel="noopener noreferrer">
-                    View GitHub Repository ↗
+                    View Repository ↗
                 </a>
 
-            </article>
+            </div>
 
-            <hr>
+        </article>
 
-            <article>
+        <!-- PROJECT 3 -->
 
-                <h3>03. AI Resume Analyzer</h3>
+        <article class="project-card">
+
+            <div class="project-image">📄</div>
+
+            <div class="project-content">
+
+                <h3>AI Resume Analyzer</h3>
 
                 <p>
-                    A planned Python-based AI application
-                    designed to analyze resumes and provide
-                    useful feedback to improve resume quality.
+                    A planned AI-based application designed
+                    to analyze resumes and provide useful
+                    feedback for improvement.
                 </p>
 
-                <h4>Technologies Planned</h4>
+                <div class="tags">
+                    <span>Python</span>
+                    <span>AI</span>
+                    <span>Machine Learning</span>
+                </div>
 
-                <ul>
-                    <li>Python</li>
-                    <li>Artificial Intelligence</li>
-                    <li>Natural Language Processing</li>
-                </ul>
+                <p class="status">● Planned</p>
 
-                <p><strong>Status:</strong> Planned</p>
+            </div>
 
-            </article>
+        </article>
 
-        </section>
+    </div>
 
-        <hr>
+</div>
+</section>
 
-        <!-- LEARNING JOURNEY -->
+<!-- ================= JOURNEY ================= -->
 
-        <section id="journey">
+<section id="journey">
 
-            <h2>Currently Exploring</h2>
-            <p>My continuous learning journey.</p>
+<div class="container">
 
-            <article>
-                <h3>Python Programming</h3>
-                <p>
-                    Strengthening programming fundamentals
-                    and improving Python coding skills.
-                </p>
-            </article>
+    <h2 class="section-title">
+        Currently <span>Exploring</span>
+    </h2>
 
-            <article>
-                <h3>Data Structures and Algorithms</h3>
-                <p>
-                    Practicing coding problems and developing
-                    logical thinking and problem-solving abilities.
-                </p>
-            </article>
+    <p class="section-subtitle">
+        My continuous learning journey
+    </p>
 
-            <article>
-                <h3>Artificial Intelligence and Machine Learning</h3>
-                <p>
-                    Understanding AI/ML fundamentals and
-                    exploring real-world applications.
-                </p>
-            </article>
+    <div class="journey-grid">
 
-            <article>
-                <h3>Software Development</h3>
-                <p>
-                    Building practical applications and
-                    improving software development skills.
-                </p>
-            </article>
+        <article class="journey-card">
 
-        </section>
-
-        <hr>
-
-        <!-- RESUME SECTION -->
-
-        <section id="resume">
-
-            <h2>My Resume</h2>
+            <h3>🐍 Python Programming</h3>
 
             <p>
-                Want to know more about my education,
-                technical skills and projects?
-                You can view and download my resume below.
+                Improving programming fundamentals
+                and developing Python applications.
             </p>
 
+        </article>
+
+        <article class="journey-card">
+
+            <h3>🧩 Data Structures & Algorithms</h3>
+
             <p>
-                <a href="resume.pdf" target="_blank">
-                    View My Resume (PDF)
-                </a>
+                Practicing coding problems and
+                improving logical thinking.
             </p>
 
+        </article>
+
+        <article class="journey-card">
+
+            <h3>🤖 AI & Machine Learning</h3>
+
             <p>
-                <a href="resume.pdf" download>
-                    Download My Resume ↓
-                </a>
+                Exploring AI/ML fundamentals,
+                algorithms and real-world applications.
             </p>
 
-        </section>
+        </article>
 
-        <hr>
+        <article class="journey-card">
 
-        <!-- CONTACT SECTION -->
-
-        <section id="contact">
-
-            <h2>Let's Connect</h2>
+            <h3>💻 Software Development</h3>
 
             <p>
-                Have an opportunity, project idea or just want
-                to connect? I'd love to hear from you.
+                Building practical projects and
+                improving full-stack development skills.
             </p>
 
-            <h3>Contact Information</h3>
+        </article>
 
-            <address>
+    </div>
 
-                <p>
-                    <strong>Name:</strong>
-                    Santhosh Jaggani
-                </p>
+</div>
+</section>
 
-                <p>
-                    <strong>Email:</strong>
-                    <a href="mailto:jagganisanthosh383@gmail.com">
-                        jagganisanthosh383@gmail.com
-                    </a>
-                </p>
+<!-- ================= RESUME ================= -->
 
-                <p>
-                    <strong>Phone:</strong>
-                    <a href="tel:+916309258391">
-                        +91 6309258391
-                    </a>
-                </p>
+<section id="resume">
 
-                <p>
-                    <strong>Location:</strong>
-                    Deshmukhi, Telangana, India
-                </p>
+<div class="container">
 
-            </address>
+    <div class="resume-box">
 
-            <h3>Social Profiles</h3>
+        <h2>My <span class="gradient">Resume</span></h2>
 
-            <ul>
-                <li>
-                    <a href="https://github.com/jagganisanthosh383-cmyk"
-                       target="_blank" rel="noopener noreferrer">
-                        GitHub Profile
-                    </a>
-                </li>
+        <p>
+            Explore my education, technical skills,
+            projects and career objectives.
+        </p>
 
-                <li>
-                    <a href="https://www.linkedin.com/in/santhosh-jaggani-481a58383/"
-                       target="_blank" rel="noopener noreferrer">
-                        LinkedIn Profile
-                    </a>
-                </li>
-            </ul>
+        <a href="resume.pdf" class="btn" download>
+            Download Resume ↓
+        </a>
 
-            <h3>Send Me an Email</h3>
+    </div>
+
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+<div class="container">
+
+    <h2 class="section-title">
+        Let's <span>Connect</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Open to learning, collaboration and opportunities.
+    </p>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <h2>Get In Touch</h2>
 
             <p>
-                <a href="mailto:jagganisanthosh383@gmail.com?subject=Portfolio%20Contact">
-                    Contact Me Through Email →
+                📧 Email:
+                <a href="mailto:jagganisanthosh383@gmail.com">
+                    jagganisanthosh383@gmail.com
                 </a>
             </p>
 
-        </section>
+            <p>
+                📞 Phone:
+                <a href="tel:+916309258391">
+                    +91 6309258391
+                </a>
+            </p>
 
-    </main>
+            <p>
+                📍 Deshmukhi, Telangana, India
+            </p>
 
-    <hr>
+            <p>
+                🐙
+                <a href="https://github.com/jagganisanthosh383-cmyk"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub Profile
+                </a>
+            </p>
 
-    <!-- FOOTER -->
+            <p>
+                💼
+                <a href="https://www.linkedin.com/in/santhosh-jaggani-481a58383"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn Profile
+                </a>
+            </p>
 
-    <footer>
+        </div>
 
-        <h3>Santhosh Jaggani</h3>
+        <div class="contact-form">
 
-        <p>
-            Aspiring AI/ML Engineer | Python Developer
-        </p>
+            <form action="mailto:jagganisanthosh383@gmail.com"
+                  method="post"
+                  enctype="text/plain">
 
-        <p>
-            Building skills. Creating projects. Learning every day.
-        </p>
+                <label for="name">Your Name</label>
 
-        <p>
-            <a href="#home">Back to Top ↑</a>
-        </p>
+                <input type="text"
+                       id="name"
+                       name="Name"
+                       placeholder="Enter your name"
+                       required>
 
-        <p>
-            &copy; 2026 Santhosh Jaggani. All Rights Reserved.
-        </p>
+                <label for="email">Your Email</label>
 
-    </footer>
+                <input type="email"
+                       id="email"
+                       name="Email"
+                       placeholder="Enter your email"
+                       required>
+
+                <label for="message">Your Message</label>
+
+                <textarea id="message"
+                          name="Message"
+                          placeholder="Write your message"
+                          required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>Santhosh Jaggani</h3>
+
+    <p>Aspiring AI/ML Engineer | Python Developer</p>
+
+    <p>© 2026 Santhosh Jaggani. All Rights Reserved.</p>
+
+    <p><a href="#home">Back to Top ↑</a></p>
+
+</footer>
 
 </body>
 </html>
